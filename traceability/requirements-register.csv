@@ -1,0 +1,92 @@
+id,type,title,parent,priority,status
+BR-01,Business,Produce a publish-ready animated history episode with minimal manual effort,,Must,Delivered
+BR-02,Business,Guarantee historical accuracy and sovereignty-compliant maps in every episode,,Must,Delivered
+BR-03,Business,Keep running cost near zero and every asset licence-compliant,,Must,Delivered
+BR-04,Business,Publish on a fixed cadence on YouTube and TikTok in the correct format for each platform,,Must,Planned
+BR-05,Business,Measure channel performance and feed the results into the content plan,,Must,Planned
+FR-01,Functional,Script is authored as structured data (scene speaker subtitle and pronunciation text with pause marks),BR-01,Must,Delivered
+FR-02,Functional,Each role voice is generated from one open TTS base voice with pitch formant and tempo shift,BR-01,Must,Delivered
+FR-03,Functional,Each line is checked by speech recognition and the best of up to six takes is kept,BR-01,Must,Delivered
+FR-04,Functional,A timeline is built from measured line durations including a mouth-movement envelope,BR-01,Must,Delivered
+FR-05,Functional,Sound effects are cued to the timeline and the mix is normalised to -14 LUFS with ducking,BR-01,Should,Delivered
+FR-06,Functional,Frames are rendered at 1920x1080 30 fps in a headless browser and encoded to H.264 MP4,BR-01,Must,Delivered
+FR-07,Functional,Characters are drawn from one shared library reused across scenes and episodes,BR-01,Should,Delivered
+FR-08,Functional,A contact sheet of chosen timestamps can be rendered without a full render,BR-01,Should,Delivered
+FR-09,Functional,Voice candidates per role are presented on an approval page and the choice is stored,BR-01,Should,Delivered
+FR-10,Functional,Every episode is checked against the character costume and map standard,BR-02,Must,Delivered
+FR-11,Functional,Every script cites its source and flags dramatised lines,BR-02,Must,Delivered
+FR-12,Functional,One command rebuilds an episode end to end with an option to reuse approved voices,BR-01,Must,Delivered
+FR-13,Functional,Assets are recorded in a licence register and the TTS attribution is added to every description,BR-03,Must,Delivered
+FR-14,Functional,A publishing package (titles description tags pinned comment) is produced for every part,BR-04,Must,Delivered
+FR-15,Functional,Episodes are cut into parts of at most 2:58 and the duration is validated before export,BR-04,Must,Planned
+FR-16,Functional,Parts are uploaded to YouTube through the official Data API with metadata and schedule,BR-04,Must,Planned
+FR-17,Functional,Parts are sent to the TikTok creator inbox as drafts through the official Content Posting API,BR-04,Should,Planned
+FR-18,Functional,A publishing calendar tracks every part on both platforms and blocks duplicates,BR-04,Must,Planned
+FR-19,Functional,Video and channel metrics are collected daily from the YouTube and TikTok APIs,BR-05,Must,Planned
+FR-20,Functional,Metric snapshots are stored append-only per date platform and video,BR-05,Must,Planned
+FR-21,Functional,A weekly performance report is generated per episode and part,BR-05,Must,Planned
+FR-22,Functional,Alerts are raised for a publishing gap over 7 days an over-length Short or a duplicate upload,BR-05,Should,Planned
+NFR-01,Non-functional,Production runs on one personal computer with no paid service,BR-03,Must,Delivered
+NFR-02,Non-functional,Mean word error rate of generated speech is at most 7 percent and no line exceeds 12 percent,BR-02,Must,Delivered
+NFR-03,Non-functional,Rebuilds are reproducible and approved voice lines are cached by configuration,BR-01,Should,Delivered
+NFR-04,Non-functional,OAuth tokens and API keys are stored outside the repository,BR-03,Must,Planned
+NFR-05,Non-functional,API usage stays inside the free daily quota of each platform,BR-03,Must,Planned
+UC-01,UseCase,Produce an episode,FR-12,Must,Delivered
+UC-02,UseCase,Approve the voice of each role,FR-09,Should,Delivered
+UC-03,UseCase,Publish a part to YouTube and TikTok,FR-16,Must,Planned
+UC-04,UseCase,Review weekly channel performance,FR-21,Must,Planned
+US-01,UserStory,Write the script once in a structured file,FR-01,Must,Delivered
+US-02,UserStory,Get a distinct voice for every role without recording,FR-02,Must,Delivered
+US-03,UserStory,Trust that every line is pronounced correctly,FR-03,Must,Delivered
+US-04,UserStory,Have lips and subtitles follow the voice automatically,FR-04,Must,Delivered
+US-05,UserStory,Get a balanced sound mix without manual editing,FR-05,Should,Delivered
+US-06,UserStory,Render a finished MP4 without a video editor,FR-06,Must,Delivered
+US-07,UserStory,Reuse the same characters in every episode,FR-07,Should,Delivered
+US-08,UserStory,Preview a few frames before a long render,FR-08,Should,Delivered
+US-09,UserStory,Choose the voice of each role by listening,FR-09,Should,Delivered
+US-10,UserStory,Catch costume and map errors before publishing,FR-10,Must,Delivered
+US-11,UserStory,Show viewers the source and what is dramatised,FR-11,Must,Delivered
+US-12,UserStory,Rebuild the whole episode with one command,FR-12,Must,Delivered
+US-13,UserStory,Credit every licensed asset correctly,FR-13,Must,Delivered
+US-14,UserStory,Receive ready-to-paste titles descriptions and tags,FR-14,Must,Delivered
+US-15,UserStory,Never publish a Short longer than the platform limit,FR-15,Must,Planned
+US-16,UserStory,Upload and schedule YouTube parts without opening Studio,FR-16,Must,Planned
+US-17,UserStory,Find each TikTok part waiting as a draft,FR-17,Should,Planned
+US-18,UserStory,See which part is live on which platform,FR-18,Must,Planned
+US-19,UserStory,Collect metrics without copying numbers by hand,FR-19,Must,Planned
+US-20,UserStory,Read one weekly report that tells me what to make next,FR-21,Must,Planned
+US-21,UserStory,Be warned when the channel goes quiet or a format rule is broken,FR-22,Should,Planned
+TC-01,TestCase,Script file loads and every line has speaker and text,US-01,Must,Passed
+TC-02,TestCase,Four roles render with distinct pitch,US-02,Must,Passed
+TC-03,TestCase,Every line reaches WER of 12 percent or less and mean is about 7 percent,US-03,Must,Passed
+TC-04,TestCase,Subtitle and mouth timings match line boundaries,US-04,Must,Passed
+TC-05,TestCase,Integrated loudness of the mix is -14 LUFS within 1 LU,US-05,Should,Passed
+TC-06,TestCase,Output is 1920x1080 30 fps H.264 AAC with no page errors,US-06,Must,Passed
+TC-07,TestCase,Character sheet shows every character from the shared library,US-07,Should,Passed
+TC-08,TestCase,Contact sheet renders the requested timestamps,US-08,Should,Passed
+TC-09,TestCase,Approval page plays every candidate and the choice file drives the build,US-09,Should,Passed
+TC-10,TestCase,Standard checklist completed for the episode with no open item,US-10,Must,Passed
+TC-11,TestCase,Script header cites the source and dramatised lines are flagged,US-11,Must,Passed
+TC-12,TestCase,One command rebuilds the episode and the skip-voice option reuses approved lines,US-12,Must,Passed
+TC-13,TestCase,Every description carries the TTS attribution line,US-13,Must,Passed
+TC-14,TestCase,Package contains title options description tags and pinned comment for every part,US-14,Must,Passed
+TC-15,TestCase,Export is refused when a part is longer than 2:58,US-15,Must,Planned
+TC-16,TestCase,Upload lands with correct metadata and the scheduled time,US-16,Must,Planned
+TC-17,TestCase,Draft appears in the TikTok inbox with the caption,US-17,Should,Planned
+TC-18,TestCase,Calendar shows platform status and refuses a second upload of the same part,US-18,Must,Planned
+TC-19,TestCase,Daily job stores one snapshot per video per platform,US-19,Must,Planned
+TC-20,TestCase,Weekly report lists views per part decay and the top hook,US-20,Must,Planned
+TC-21,TestCase,Alert fires after 7 days without a post and for an over-length Short,US-21,Should,Planned
+DEF-01,Defect,Episode 2 parts 1 and 2 were longer than 3:00 and part 1 was published as a regular video,FR-15,High,Open
+DEF-02,Defect,Episode 1 part 2 was uploaded twice on YouTube,FR-18,Medium,Open
+DEF-03,Defect,Episodes 3 and 4 were published on TikTok but not on YouTube,FR-18,Medium,Open
+DEF-04,Defect,The narrator's English name was mispronounced by the Vietnamese voice,FR-03,Medium,Closed
+DEF-05,Defect,A title claimed a "first emperor" fact that the historical record contradicts,FR-11,High,Closed
+DEF-06,Defect,A hashtag on one TikTok post was misspelled,FR-14,Low,Open
+CR-01,ChangeRequest,Move the production pipeline from the Mac to the Windows PC,BR-01,Must,Delivered
+CR-02,ChangeRequest,Add automated publishing and channel analytics,BR-05,Must,Approved
+CR-03,ChangeRequest,Split long episodes into parts under the Shorts limit before export,BR-04,Must,Approved
+ADR-0001,Decision,Render animation as code in a headless browser and encode with ffmpeg,BR-01,,Accepted
+ADR-0002,Decision,Use an offline open TTS voice with a speech-recognition self-check,BR-03,,Accepted
+ADR-0003,Decision,Publish only through official platform APIs with a human release step,BR-04,,Accepted
+ADR-0004,Decision,Store metrics as append-only snapshots in SQLite,BR-05,,Proposed
